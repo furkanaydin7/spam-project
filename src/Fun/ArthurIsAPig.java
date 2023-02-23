@@ -4,7 +4,7 @@ public class ArthurIsAPig {
 
 	public static void main(String[] args) {
 
-		System.out.println("Arthur is a pig!!");
+		System.out.println("Furkan is a dig!!");
 	}
 
 }
