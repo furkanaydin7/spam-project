@@ -27,5 +27,15 @@ public class SpamModel {
 		}
 		return line;
 	}
+	
+	public double score(Email email) {
+		double score = 0;
+		
+		if (!(email.getSenderName().equals(email.getSenderEmail()))) {
+			score++;
+		}
+		
+		return score;
+	}
 
 }
