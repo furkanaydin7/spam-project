@@ -1,9 +1,13 @@
 import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import javax.mail.MessagingException;
+import javax.mail.internet.MimeMessage;
 
 import javafx.event.ActionEvent;
 import javafx.stage.FileChooser;
@@ -17,25 +21,50 @@ public class SpamController {
 		this.model = model;
 		this.view = view;
 		
-		view.btnFile.setOnAction(this::load);
+		view.btnFile.setOnAction(arg0 -> {
+			try {
+				load(arg0);
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			} catch (MessagingException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		});
 	}
 	
 	/*private void load(ActionEvent e) {
 		view.txtContent.setText(model.readContent());
 	}*/
 
-	private void load(ActionEvent e) {
+	private void load(ActionEvent e) throws IOException, MessagingException {
 		FileChooser fileChooser = new FileChooser();
 		fileChooser.setTitle("Choose email file");
 		inputFile = fileChooser.showOpenDialog(view.getStage());
 		if (inputFile != null) {
 			try (FileReader reader = new FileReader(inputFile);
                 BufferedReader br = new BufferedReader(reader)) {
+				StringBuilder emailContentBuilder = new StringBuilder();
 				
                 String line = br.readLine();
+                boolean found = false;
                 
                 while (line != null) {
-                	view.txtContent.appendText(line + "\n");
+                	/*if (found) {
+                		view.txtContent.appendText(line + "\n");
+                	}
+                	if (line.startsWith("<body>")) {
+                		found = true;
+                		view.txtContent.appendText(line + "\n");
+                	}
+                	if (line.startsWith("Content-Transfer-Encoding") || line.startsWith("Content-ID")) {
+                		found = true;
+                		
+                	}*/
+                	
+                	emailContentBuilder.append(line);
+                    emailContentBuilder.append(System.lineSeparator());
                 	
                     Pattern pattern = Pattern.compile("([a-zA-Z0-9_.-]+)@([a-zA-Z0-9_.-]+[a-zA-Z])");
                     Matcher matcher = pattern.matcher(line); //https://forum.tutorials7.com/1517/extract-emails-in-java
@@ -55,6 +84,17 @@ public class SpamController {
                 	}
                 	line = br.readLine();
                 }
+                String emailContent = emailContentBuilder.toString();
+                //reader.close();
+                
+                // Erstellen des MimeMessage-Objekts aus der E-Mail-Datei
+                MimeMessage message = new MimeMessage(null, new ByteArrayInputStream(emailContent.getBytes()));
+                
+                // Extrahieren des Inhalts der E-Mail
+                String emailBody = message.getContent().toString();
+                
+                view.txtContent.setText(emailBody);
+                
             } catch (IOException ex) {
                 ex.printStackTrace();
             }
