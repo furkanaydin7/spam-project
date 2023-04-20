@@ -6,8 +6,14 @@ import java.io.IOException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import javax.mail.BodyPart;
+import javax.mail.Message;
 import javax.mail.MessagingException;
+import javax.mail.Multipart;
 import javax.mail.internet.MimeMessage;
+import javax.mail.internet.MimeMultipart;
+
+import org.jsoup.Jsoup;
 
 import javafx.event.ActionEvent;
 import javafx.stage.FileChooser;
@@ -48,7 +54,6 @@ public class SpamController {
 				StringBuilder emailContentBuilder = new StringBuilder();
 				
                 String line = br.readLine();
-                boolean found = false;
                 
                 while (line != null) {
                 	/*if (found) {
@@ -84,26 +89,62 @@ public class SpamController {
                 	}
                 	line = br.readLine();
                 }
-                String emailContent = emailContentBuilder.toString();
-                
-                // Erstellen des MimeMessage-Objekts aus der E-Mail-Datei
                 MimeMessage message = new MimeMessage(null, new ByteArrayInputStream(emailContent.getBytes()));
+                String emailContent = getTextFromMessage(message);
                 
                 // Extrahieren des Inhalts der E-Mail
-                String emailBody = "";
-                if (line.contains("Content-Type: text/html")) {
-                	emailBody = message.getContent().toString();
-                }
-                else if (line.contains("Content-Type: text/plain")) {
-                	//emailBody = message.getContent();
-                }
+                Object content = message.getContent();
                 
-                view.txtContent.setText(emailBody);
-                
+                if (content instanceof Multipart) {
+                	view.txtContent.setText(getTextFromMessage(message));
+                }
+                else if (content instanceof Message) {
+                    view.txtContent.setText(getTextFromMessage(message));
+                }
             } catch (IOException ex) {
                 ex.printStackTrace();
             }
 		}
+	}
+	
+	private String getTextFromMessage(Message message) throws MessagingException, IOException {
+	    if (message.isMimeType("text/plain")) {
+	        return message.getContent().toString();
+	    } 
+	    if (message.isMimeType("multipart/*")) {
+	        MimeMultipart mimeMultipart = (MimeMultipart) message.getContent();
+	        return getTextFromMimeMultipart(mimeMultipart);
+	    }
+	    if (message.isMimeType("text/html")) {
+            return Jsoup.parse(message.getContent().toString()).text();
+        }
+	    return "";
+	}
+
+	private String getTextFromMimeMultipart(
+	        MimeMultipart mimeMultipart)  throws MessagingException, IOException{
+	    String result = "";
+	    for (int i = 0; i < mimeMultipart.getCount(); i++) {
+	        BodyPart bodyPart = mimeMultipart.getBodyPart(i);
+	        if (bodyPart.isMimeType("text/plain")) {
+	            return result + "\n" + bodyPart.getContent(); // without return, same text appears twice in my tests
+	        } 
+	        result += this.parseBodyPart(bodyPart);
+	    }
+	    return result;
+	}
+
+	private String parseBodyPart(BodyPart bodyPart) throws MessagingException, IOException { 
+	    if (bodyPart.isMimeType("text/html")) {
+	        return "\n" + org.jsoup.Jsoup
+	            .parse(bodyPart.getContent().toString())
+	            .text();
+	    } 
+	    if (bodyPart.getContent() instanceof MimeMultipart){
+	        return getTextFromMimeMultipart((MimeMultipart)bodyPart.getContent());
+	    }
+
+	    return "";
 	}
 	
 	/*                	if (line.startsWith("From:")) {
