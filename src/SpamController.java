@@ -1,6 +1,7 @@
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.regex.Matcher;
@@ -10,6 +11,7 @@ import javax.mail.BodyPart;
 import javax.mail.Message;
 import javax.mail.MessagingException;
 import javax.mail.Multipart;
+import javax.mail.Session;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
 
@@ -40,10 +42,6 @@ public class SpamController {
 		});
 	}
 	
-	/*private void load(ActionEvent e) {
-		view.txtContent.setText(model.readContent());
-	}*/
-
 	private void load(ActionEvent e) throws IOException, MessagingException {
 		FileChooser fileChooser = new FileChooser();
 		fileChooser.setTitle("Choose email file");
@@ -51,7 +49,7 @@ public class SpamController {
 		if (inputFile != null) {
 			try (FileReader reader = new FileReader(inputFile);
                 BufferedReader br = new BufferedReader(reader)) {
-				StringBuilder emailContentBuilder = new StringBuilder();
+				//StringBuilder emailContentBuilder = new StringBuilder();
 				
                 String line = br.readLine();
                 
@@ -68,8 +66,8 @@ public class SpamController {
                 		
                 	}*/
                 	
-                	emailContentBuilder.append(line);
-                    emailContentBuilder.append(System.lineSeparator());
+                	//emailContentBuilder.append(line);
+                    //emailContentBuilder.append(System.lineSeparator());
                 	
                     Pattern pattern = Pattern.compile("([a-zA-Z0-9_.-]+)@([a-zA-Z0-9_.-]+[a-zA-Z])");
                     Matcher matcher = pattern.matcher(line); //https://forum.tutorials7.com/1517/extract-emails-in-java
@@ -88,19 +86,13 @@ public class SpamController {
                 		view.txtSubject.setText(line.substring(9));
                 	}
                 	line = br.readLine();
-                }
-                MimeMessage message = new MimeMessage(null, new ByteArrayInputStream(emailContent.getBytes()));
-                String emailContent = getTextFromMessage(message);
-                
-                // Extrahieren des Inhalts der E-Mail
-                Object content = message.getContent();
-                
-                if (content instanceof Multipart) {
-                	view.txtContent.setText(getTextFromMessage(message));
-                }
-                else if (content instanceof Message) {
+                	
+                    FileInputStream fileInputStream = new FileInputStream(inputFile);
+                    MimeMessage message = new MimeMessage(null, fileInputStream);
+                    
                     view.txtContent.setText(getTextFromMessage(message));
                 }
+                
             } catch (IOException ex) {
                 ex.printStackTrace();
             }
@@ -127,7 +119,7 @@ public class SpamController {
 	    for (int i = 0; i < mimeMultipart.getCount(); i++) {
 	        BodyPart bodyPart = mimeMultipart.getBodyPart(i);
 	        if (bodyPart.isMimeType("text/plain")) {
-	            return result + "\n" + bodyPart.getContent(); // without return, same text appears twice in my tests
+	            return result + "\n" + bodyPart.getContent();
 	        } 
 	        result += this.parseBodyPart(bodyPart);
 	    }
@@ -146,21 +138,5 @@ public class SpamController {
 
 	    return "";
 	}
-	
-	/*                	if (line.startsWith("From:")) {
-                		if (line.contains("<")) {
-                			view.txtFrom.setText(line.substring(line.indexOf("<") + 1, line.length() - 1));
-                		}
-                		else {
-                			
-                		}
-                	}
-                	else if (line.startsWith("To:")) {
-                		view.txtTo.setText(line.substring(line.indexOf("<") + 1, line.length() - 1));
-                	}
-                	else if (line.startsWith("Subject:")) {
-                		view.txtSubject.setText(line.substring(9));
-                	}
-       */
 
 }
