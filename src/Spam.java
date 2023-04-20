@@ -18,6 +18,8 @@ public class Spam extends Application {
 		controller = new SpamController(model, view);
 		view.start();
 		
+		
+		
 	}
 
 }

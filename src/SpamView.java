@@ -1,7 +1,9 @@
 
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
@@ -40,25 +42,36 @@ public class SpamView {
 		lblScore = new Label("");
 		
 		GridPane header = new GridPane();
+		header.setHgap(10);
 		header.add(lblFrom, 0, 0); header.add(txtFrom, 1, 0);
-		header.add(lblTo, 0, 1); header.add(txtTo, 1, 1);
-		header.add(lblSubject, 0, 2); header.add(txtSubject, 1, 2);
-		header.add(btnFile, 3, 0);
+		header.add(lblTo, 2, 0); header.add(txtTo, 3, 0);
+		header.add(lblSubject, 4, 0); header.add(txtSubject, 5, 0);
+		header.add(btnFile, 6, 0);
 		
 		VBox left = new VBox();
+		left.setSpacing(10);
 		left.getChildren().addAll(header, txtContent, lblSpamScore);
 		
 		GridPane root = new GridPane();
+		root.setHgap(10);
+		root.setVgap(10);
 		root.add(left, 0, 0);
 		//root.add(btnFile, 0, 0);
 		//root.add(lblSpamScore, 2, 0);
-		root.add(lblScore, 2, 1);
+		root.add(lblScore, 0, 1);
+		left.setPadding(new Insets(20));
+
 		
 		Scene scene = new Scene(root);
 		stage.setTitle("Spam Detector");
 		scene.getStylesheets().add(getClass().getResource("Style.css").toExternalForm());
 		stage.setScene(scene);
+		stage.sizeToScene();
 		stage.show();
+		
+		//tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+		//tableView.setRowResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
 	}
 	
 	public Stage getStage() {
