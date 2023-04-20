@@ -98,7 +98,7 @@ public class SpamController {
             }
 		}
 	}
-	
+	//https://stackoverflow.com/questions/11240368/how-to-read-text-inside-body-of-mail-using-javax-mail
 	private String getTextFromMessage(Message message) throws MessagingException, IOException {
 	    if (message.isMimeType("text/plain")) {
 	        return message.getContent().toString();
