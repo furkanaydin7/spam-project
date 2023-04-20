@@ -68,7 +68,7 @@ public class SpamModel {
 		String[] words = {"Sex", "Droge", "$", "Gewinnspiel", "Jetzt klicken"
 				+ "Lotterie", "Spende"};
 		
-		if (!(email.getSenderName().equals(email.getSenderEmail()))) {
+		if (!(email.getSenderName().equals(email.getSenderEmail())) || !(email.getSenderEmail().contains(email.getSenderName()))) {
 			score++;
 		}
 		for (String word : words) {

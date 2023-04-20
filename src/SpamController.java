@@ -85,13 +85,18 @@ public class SpamController {
                 	line = br.readLine();
                 }
                 String emailContent = emailContentBuilder.toString();
-                //reader.close();
                 
                 // Erstellen des MimeMessage-Objekts aus der E-Mail-Datei
                 MimeMessage message = new MimeMessage(null, new ByteArrayInputStream(emailContent.getBytes()));
                 
                 // Extrahieren des Inhalts der E-Mail
-                String emailBody = message.getContent().toString();
+                String emailBody = "";
+                if (line.contains("Content-Type: text/html")) {
+                	emailBody = message.getContent().toString();
+                }
+                else if (line.contains("Content-Type: text/plain")) {
+                	//emailBody = message.getContent();
+                }
                 
                 view.txtContent.setText(emailBody);
                 
