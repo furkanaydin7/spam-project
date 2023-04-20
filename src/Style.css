@@ -1,0 +1,30 @@
+.label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.text-field {
+    -fx-prompt-text-fill: gray;
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-radius: 5px;
+}
+
+.text-area {
+    -fx-prompt-text-fill: gray;
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-radius: 5px;
+}
+
+.button {
+    -fx-background-color: #337ab7;
+    -fx-text-fill: white;
+    -fx-padding: 5px 10px;
+    -fx-border-radius: 5px;
+}
+
+.button:hover {
+    -fx-background-color: #286090;
+}
+

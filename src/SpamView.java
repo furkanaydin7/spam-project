@@ -56,6 +56,7 @@ public class SpamView {
 		
 		Scene scene = new Scene(root);
 		stage.setTitle("Spam Detector");
+		scene.getStylesheets().add(getClass().getResource("Style.css").toExternalForm());
 		stage.setScene(scene);
 		stage.show();
 	}
