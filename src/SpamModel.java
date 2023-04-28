@@ -3,7 +3,9 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.regex.Matcher;
@@ -73,41 +75,58 @@ public class SpamModel {
 		
 		return email;
 	}	
-	public String score(Email email) {
+	public double score(Email email) {
 		DecimalFormat formater = new DecimalFormat("00.00%");
 		String scoreString = "";
 		
 		double score = 0;
-		final double MAX = 7;
-		String[] words = {"Sex", "Droge", "$", "Gewinnspiel", "Jetzt klicken"
-				+ "Lotterie", "Spende", "Geld", "€", "rezeptfrei", "rezptfrei"};
+		double MAX = 21;
+		String[] blacklist = {"Sex", "Droge", "$", "Gewinnspiel", "Jetzt klicken"
+				+ "Lotterie", "Spende", "Geld", "€", "rezeptfrei", "rezptfrei", "Million",
+				"Erektion", "Euro", "Dollar", "Jackpot", "Cash", "investieren"};
 		
-		// Email-Inhalt nach Wörtern in ArrayList suchen
-		for (String word : words) {
+		// Email-Inhalt nach Wörtern in Array suchen
+		for (String word : blacklist) {
 			if (email.getContent().contains(word) || email.getSubject().contains(word)) {
 				score++;
 			}
 		}
-		// Sender und Betreff vergleichen
-		if (!(email.getSenderName().equals(email.getSenderEmail())) || !(email.getSenderEmail().contains(email.getSenderName()))) {
+		// Sendernamen und Email-Adresse vergleichen
+		String[] name = email.getSenderName().toLowerCase().split(" ");
+		int count = 0;
+		for (String n : name) {
+			if (email.getSenderEmail().contains(n)) {
+				count++;
+			}
+		}
+		if (count < 1) {
 			score++;
 		}
 		// Links mit Sendernamen vergleichen
-		String regexPattern = "<a\\s+(?:[^>]*?\\s+)?href=([\"'])(.*?)\\1";
-		Pattern pattern = Pattern.compile(regexPattern, Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
-		Matcher matcher = pattern.matcher(email.getContent());
-		if (matcher.find()) {
-			String link = matcher.group();
-			
-			if (!(link.substring(7).equals(email.getSenderEmail()))) {
-				score++;
-			}
-		}
+        // Wörter auf komische Zeichen prüfen
+        String[] words = email.getContent().split("\\s+");
+        for (String word : words) {
+        	if (word.length() >= 1 && !(word.startsWith("http")) 
+        			&& !(word.startsWith("www")) && word.substring(0, word.length() - 1).matches(".*[^a-zA-Z0-9äöüßÄÖÜ<\\->\"«»'.:].*")) {
+        		MAX++;
+        		score++;
+        	}
+            if (word.startsWith("http")) {
+            	if (!(email.getSenderEmail().contains(word.substring(11)))) {
+            		score++;
+            	}
+            }
+            else if (word.startsWith("www")) {
+            	if (!(word.substring(4).contains(email.getSenderEmail()))) {
+            		score++;
+            	}
+            }
+        }
 		
 		score = score / MAX;
 		scoreString = formater.format(score);
 		
-		return scoreString;
+		return score;
 	}
 	
 	//https://stackoverflow.com/questions/11240368/how-to-read-text-inside-body-of-mail-using-javax-mail

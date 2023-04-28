@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileReader;
 import java.io.IOException;
+import java.text.DecimalFormat;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -18,6 +19,7 @@ import javax.mail.internet.MimeMultipart;
 import org.jsoup.Jsoup;
 
 import javafx.event.ActionEvent;
+import javafx.scene.paint.Color;
 import javafx.stage.FileChooser;
 
 public class SpamController {
@@ -52,7 +54,24 @@ public class SpamController {
         	view.txtSubject.setText(model.read(inputFile).subject);
         	view.txtContent.setText(model.read(inputFile).content);
         	
-        	view.lblScore.setText((model.score(model.read(inputFile))));
+    		DecimalFormat formater = new DecimalFormat("00.00%");
+    		String scoreString = "";
+    		
+    		double score = model.score(model.read(inputFile));
+        	view.lblScore.setText(formater.format(model.score(model.read(inputFile))));
+        	
+        	if (score <= 0.25) {
+        		view.lblScore.setTextFill(Color.GREEN);
+        	}
+        	else if (score > 0.25 && score <= 0.50) {
+        		view.lblScore.setTextFill(Color.ORANGE);
+        	}
+        	else if (score > 0.50 && score <= 0.75) {
+        		view.lblScore.setTextFill(Color.BROWN);
+        	}
+        	else {
+        		view.lblScore.setTextFill(Color.RED);
+        	}
 		}
 	}
 

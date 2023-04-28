@@ -50,15 +50,13 @@ public class SpamView {
 		
 		VBox left = new VBox();
 		left.setSpacing(10);
-		left.getChildren().addAll(header, txtContent, lblSpamScore);
+		left.getChildren().addAll(header, txtContent, lblSpamScore, lblScore);
 		
 		GridPane root = new GridPane();
 		root.setHgap(10);
 		root.setVgap(10);
 		root.add(left, 0, 0);
 		//root.add(btnFile, 0, 0);
-		//root.add(lblSpamScore, 2, 0);
-		root.add(lblScore, 0, 1);
 		left.setPadding(new Insets(20));
 
 		
