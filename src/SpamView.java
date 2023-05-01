@@ -69,8 +69,8 @@ public class SpamView {
 		stage.sizeToScene();
 		stage.show();
 		
-		//tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-		//tableView.setRowResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+		//root.setColumnResizePolicy(SpamView.CONSTRAINED_RESIZE_POLICY);
+		//root.setRowResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
 	}
 	

@@ -15,6 +15,7 @@ public class SpamModel {
 	public Email read(File inputFile) {
 		Email email = null;
 		
+		//liest den Inhalt einer Datei mit dem Namen "inputFile" und gibt den Inhalt der Datei aus
 		if (inputFile != null) {
 			try (FileReader reader = new FileReader(inputFile);
                 BufferedReader br = new BufferedReader(reader)) {
@@ -27,6 +28,7 @@ public class SpamModel {
                 String subject = "";
                 String content = "";
                 
+                // liest und extrahiert Zeilen aus einem Textdokument
                 while (line != null) {
                 	
                     Pattern pattern = Pattern.compile("([a-zA-Z0-9_.-]+)@([a-zA-Z0-9_.-]+[a-zA-Z])");
@@ -62,6 +64,8 @@ public class SpamModel {
 		
 		return email;
 	}	
+	
+	// Spamscore 
 	public double score(Email email) {
 		double score = 0;
 		final double MAX = 7;
