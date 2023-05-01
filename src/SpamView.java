@@ -7,6 +7,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -51,8 +52,13 @@ public class SpamView {
 		VBox left = new VBox();
 		left.setSpacing(10);
 		left.getChildren().addAll(header, txtContent, lblSpamScore, lblScore);
+		VBox.setVgrow(txtContent, Priority.ALWAYS);
+		VBox.setVgrow(left, Priority.ALWAYS);
 		
 		GridPane root = new GridPane();
+		GridPane.setHgrow(left, Priority.ALWAYS);
+		GridPane.setVgrow(left, Priority.ALWAYS);
+
 		root.setHgap(10);
 		root.setVgap(10);
 		root.add(left, 0, 0);

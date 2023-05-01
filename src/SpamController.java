@@ -55,7 +55,6 @@ public class SpamController {
         	view.txtContent.setText(model.read(inputFile).content);
         	
     		DecimalFormat formater = new DecimalFormat("00.00%");
-    		String scoreString = "";
     		
     		double score = model.score(model.read(inputFile));
         	view.lblScore.setText(formater.format(model.score(model.read(inputFile))));

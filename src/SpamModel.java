@@ -22,7 +22,7 @@ import org.jsoup.Jsoup;
 import javafx.stage.FileChooser;
 
 public class SpamModel {
-	private File inputFile = null;
+	//private File inputFile = null;
 	
 	public Email read(File inputFile) throws MessagingException {
 		Email email = null;
@@ -112,12 +112,14 @@ public class SpamModel {
         		score++;
         	}
             if (word.startsWith("http")) {
+            	String[] http = email.getContent().split(".");
             	if (!(email.getSenderEmail().contains(word.substring(11)))) {
             		score++;
             	}
             }
             else if (word.startsWith("www")) {
-            	if (!(word.substring(4).contains(email.getSenderEmail()))) {
+            	String[] www = email.getContent().split(".");
+            	if (!(email.getSenderEmail().contains(word.substring(4)))) {
             		score++;
             	}
             }
