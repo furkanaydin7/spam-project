@@ -1,18 +1,30 @@
 import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import javax.mail.BodyPart;
+import javax.mail.Message;
+import javax.mail.MessagingException;
+import javax.mail.internet.MimeMessage;
+import javax.mail.internet.MimeMultipart;
+
+import org.jsoup.Jsoup;
+
 import javafx.stage.FileChooser;
 
 public class SpamModel {
-	private File inputFile = null;
+	//private File inputFile = null;
 	
-	public Email read(File inputFile) {
+	public Email read(File inputFile) throws MessagingException {
 		Email email = null;
 		
 		//liest den Inhalt einer Datei mit dem Namen "inputFile" und gibt den Inhalt der Datei aus
@@ -48,9 +60,10 @@ public class SpamModel {
                 	else if (line.startsWith("Subject:")) {
                 		subject = line.substring(9);
                 	}
-                	else if (line.startsWith("<body>")) {
-                		content = line + "\n";
-                	}
+                	FileInputStream fileInputStream = new FileInputStream(inputFile);
+                	MimeMessage message = new MimeMessage(null, fileInputStream);
+                	content = getTextFromMessage(message);
+                	
                 	line = br.readLine();
                 }
                 
@@ -67,23 +80,100 @@ public class SpamModel {
 	
 	// Spamscore 
 	public double score(Email email) {
-		double score = 0;
-		final double MAX = 7;
-		String[] words = {"Sex", "Droge", "$", "Gewinnspiel", "Jetzt klicken"
-				+ "Lotterie", "Spende"};
+		DecimalFormat formater = new DecimalFormat("00.00%");
+		String scoreString;
 		
-		if (!(email.getSenderName().equals(email.getSenderEmail())) || !(email.getSenderEmail().contains(email.getSenderName()))) {
-			score++;
-		}
-		for (String word : words) {
+		double score = 0;
+		double MAX = 21;
+		String[] blacklist = {"Sex", "Droge", "$", "Gewinnspiel", "Jetzt klicken"
+				+ "Lotterie", "Spende", "Geld", "€", "rezeptfrei", "rezptfrei", "Million",
+				"Erektion", "Euro", "Dollar", "Jackpot", "Cash", "investieren"};
+		
+		// Email-Inhalt nach Wörtern in Array suchen
+		for (String word : blacklist) {
 			if (email.getContent().contains(word) || email.getSubject().contains(word)) {
 				score++;
 			}
 		}
+		// Sendernamen und Email-Adresse vergleichen
+		String[] name = email.getSenderName().toLowerCase().split(" ");
+		int count = 0;
+		for (String n : name) {
+			if (email.getSenderEmail().contains(n)) {
+				count++;
+			}
+		}
+		if (count < 1) {
+			score++;
+		}
+		// Links mit Sendernamen vergleichen
+        // Wörter auf komische Zeichen prüfen
+        String[] words = email.getContent().split("\\s+");
+        for (String word : words) {
+        	if (word.length() >= 1 && !(word.startsWith("http")) 
+        			&& !(word.startsWith("www")) && word.substring(0, word.length() - 1).matches(".*[^a-zA-Z0-9äöüßÄÖÜ<\\->\"«»'.+:\\[\\]].*")) {
+        		MAX++;
+        		score++;
+        	}
+            if (word.startsWith("http")) {
+            	String[] http = email.getContent().split(".");
+            	if (!(email.getSenderEmail().contains(word.substring(11)))) {
+            		score++;
+            	}
+            }
+            else if (word.startsWith("www")) {
+            	String[] www = email.getContent().split(".");
+            	if (!(email.getSenderEmail().contains(word.substring(4)))) {
+            		score++;
+            	}
+            }
+        }
 		
-		score = (100 / MAX) * score;
+		score = score / MAX;
+		scoreString = formater.format(score);
 		
 		return score;
+	}
+	
+	//https://stackoverflow.com/questions/11240368/how-to-read-text-inside-body-of-mail-using-javax-mail
+	private String getTextFromMessage(Message message) throws MessagingException, IOException {
+	    if (message.isMimeType("text/plain")) {
+	        return message.getContent().toString();
+	    } 
+	    if (message.isMimeType("multipart/*")) {
+	        MimeMultipart mimeMultipart = (MimeMultipart) message.getContent();
+	        return getTextFromMimeMultipart(mimeMultipart);
+	    }
+	    if (message.isMimeType("text/html")) {
+            return Jsoup.parse(message.getContent().toString()).text();
+        }
+	    return "";
+	}
+
+	private String getTextFromMimeMultipart(
+	        MimeMultipart mimeMultipart)  throws MessagingException, IOException{
+	    String result = "";
+	    for (int i = 0; i < mimeMultipart.getCount(); i++) {
+	        BodyPart bodyPart = mimeMultipart.getBodyPart(i);
+	        if (bodyPart.isMimeType("text/plain")) {
+	            return result + "\n" + bodyPart.getContent();
+	        } 
+	        result += this.parseBodyPart(bodyPart);
+	    }
+	    return result;
+	}
+
+	private String parseBodyPart(BodyPart bodyPart) throws MessagingException, IOException { 
+	    if (bodyPart.isMimeType("text/html")) {
+	        return "\n" + org.jsoup.Jsoup
+	            .parse(bodyPart.getContent().toString())
+	            .text();
+	    } 
+	    if (bodyPart.getContent() instanceof MimeMultipart){
+	        return getTextFromMimeMultipart((MimeMultipart)bodyPart.getContent());
+	    }
+
+	    return "";
 	}
 
 }

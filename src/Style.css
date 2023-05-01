@@ -1,6 +1,6 @@
 .label {
-    font-weight: bold;
-    font-size: 16px;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
 }
 
 .text-field {
