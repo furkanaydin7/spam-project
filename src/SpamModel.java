@@ -77,7 +77,7 @@ public class SpamModel {
 	}	
 	public double score(Email email) {
 		DecimalFormat formater = new DecimalFormat("00.00%");
-		String scoreString = "";
+		String scoreString;
 		
 		double score = 0;
 		double MAX = 21;
@@ -107,7 +107,7 @@ public class SpamModel {
         String[] words = email.getContent().split("\\s+");
         for (String word : words) {
         	if (word.length() >= 1 && !(word.startsWith("http")) 
-        			&& !(word.startsWith("www")) && word.substring(0, word.length() - 1).matches(".*[^a-zA-Z0-9äöüßÄÖÜ<\\->\"«»'.:].*")) {
+        			&& !(word.startsWith("www")) && word.substring(0, word.length() - 1).matches(".*[^a-zA-Z0-9äöüßÄÖÜ<\\->\"«»'.+:\\[\\]].*")) {
         		MAX++;
         		score++;
         	}
