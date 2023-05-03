@@ -49,21 +49,12 @@ public class SpamView {
 		header.add(lblSubject, 4, 0); header.add(txtSubject, 5, 0);
 		header.add(btnFile, 6, 0);
 		
-		VBox left = new VBox();
-		left.setSpacing(10);
-		left.getChildren().addAll(header, txtContent, lblSpamScore, lblScore);
+		VBox root = new VBox();
+		root.setSpacing(10);
+		root.getChildren().addAll(header, txtContent, lblSpamScore, lblScore);
 		VBox.setVgrow(txtContent, Priority.ALWAYS);
-		VBox.setVgrow(left, Priority.ALWAYS);
-		
-		GridPane root = new GridPane();
-		GridPane.setHgrow(left, Priority.ALWAYS);
-		GridPane.setVgrow(left, Priority.ALWAYS);
-
-		root.setHgap(10);
-		root.setVgap(10);
-		root.add(left, 0, 0);
-		//root.add(btnFile, 0, 0);
-		left.setPadding(new Insets(20));
+		VBox.setVgrow(root, Priority.ALWAYS);
+		root.setPadding(new Insets(20));
 
 		
 		Scene scene = new Scene(root);

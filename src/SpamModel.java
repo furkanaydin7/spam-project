@@ -22,12 +22,11 @@ import org.jsoup.Jsoup;
 import javafx.stage.FileChooser;
 
 public class SpamModel {
-	//private File inputFile = null;
 	
 	public Email read(File inputFile) throws MessagingException {
 		Email email = null;
 		
-		//liest den Inhalt einer Datei mit dem Namen "inputFile" und gibt den Inhalt der Datei aus
+		// Liest den Inhalt einer Datei heraus und gibt ihn aus
 		if (inputFile != null) {
 			try (FileReader reader = new FileReader(inputFile);
                 BufferedReader br = new BufferedReader(reader)) {
@@ -40,7 +39,6 @@ public class SpamModel {
                 String subject = "";
                 String content = "";
                 
-                // liest und extrahiert Zeilen aus einem Textdokument
                 while (line != null) {
                 	
                     Pattern pattern = Pattern.compile("([a-zA-Z0-9_.-]+)@([a-zA-Z0-9_.-]+[a-zA-Z])");
@@ -150,8 +148,7 @@ public class SpamModel {
 	    return "";
 	}
 
-	private String getTextFromMimeMultipart(
-	        MimeMultipart mimeMultipart)  throws MessagingException, IOException{
+	private String getTextFromMimeMultipart(MimeMultipart mimeMultipart)  throws MessagingException, IOException {
 	    String result = "";
 	    for (int i = 0; i < mimeMultipart.getCount(); i++) {
 	        BodyPart bodyPart = mimeMultipart.getBodyPart(i);
