@@ -43,7 +43,7 @@ public class SpamController {
 			}
 		});
 	}
-	
+	// Dateiauswahl und fügt sie der Variablen inputFile hinzu
 	private void load(ActionEvent e) throws IOException, MessagingException {
 		FileChooser fileChooser = new FileChooser();
 		fileChooser.setTitle("Choose email file");
@@ -54,8 +54,11 @@ public class SpamController {
         	view.txtSubject.setText(model.read(inputFile).subject);
         	view.txtContent.setText(model.read(inputFile).content);
         	
+        	// Berechnet den Score als Prozentzahl 
     		DecimalFormat formater = new DecimalFormat("00.00%");
     		
+    		
+    		// Die Farbe des Score ändert sich je nach Höhe
     		double score = model.score(model.read(inputFile));
         	view.lblScore.setText(formater.format(model.score(model.read(inputFile))));
         	
