@@ -113,15 +113,37 @@ public class SpamModel {
         		MAX++;
         		score++;
         	}
+        	// Untersucht http-Links, ob sie zur Sender-E-Mail-Adresse passen
             if (word.startsWith("http")) {
-            	String[] http = email.getContent().split(".");
-            	if (!(email.getSenderEmail().contains(word.substring(11)))) {
+            	int startIndex = word.indexOf("//") + 2;
+            	int endIndex = word.indexOf("/", startIndex + 1);
+            	String http = word.substring(startIndex, endIndex);
+            	
+            	String[] httpLink = http.split("\\.");
+            	int count2 = 0;
+            	for (String h : httpLink) {
+            		if (email.getSenderEmail().contains(h)) {
+            			count2++;
+            		}
+            	}
+            	if (count2 < 1) {
             		score++;
             	}
             }
+         // Untersucht www-Links, ob sie zur Sender-E-Mail-Adresse passen
             else if (word.startsWith("www")) {
-            	String[] www = email.getContent().split(".");
-            	if (!(email.getSenderEmail().contains(word.substring(4)))) {
+            	int startIndex = word.indexOf(".") + 1;
+            	int endIndex = word.indexOf("/", startIndex + 1);
+            	String www = word.substring(startIndex, endIndex);
+            	
+            	String[] wwwLink = email.getContent().split("\\.");
+            	int count3 = 0;
+            	for (String w : wwwLink) {
+            		if (email.getSenderEmail().contains(w)) {
+            			count3++;
+            		}
+            	}
+            	if (count3 < 1) {
             		score++;
             	}
             }
