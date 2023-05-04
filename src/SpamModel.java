@@ -136,7 +136,7 @@ public class SpamModel {
             	int endIndex = word.indexOf("/", startIndex + 1);
             	String www = word.substring(startIndex, endIndex);
             	
-            	String[] wwwLink = email.getContent().split("\\.");
+            	String[] wwwLink = www.split("\\.");
             	int count3 = 0;
             	for (String w : wwwLink) {
             		if (email.getSenderEmail().contains(w)) {
