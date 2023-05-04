@@ -133,7 +133,8 @@ public class SpamModel {
 		return score;
 	}
 	
-	//https://stackoverflow.com/questions/11240368/how-to-read-text-inside-body-of-mail-using-javax-mail
+	// https://stackoverflow.com/questions/11240368/how-to-read-text-inside-body-of-mail-using-javax-mail
+	// Emails parsen je nach Conent-Type für eine saubere Darstellung
 	private String getTextFromMessage(Message message) throws MessagingException, IOException {
 	    if (message.isMimeType("text/plain")) {
 	        return message.getContent().toString();
