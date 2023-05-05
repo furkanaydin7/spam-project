@@ -109,7 +109,7 @@ public class SpamModel {
         String[] words = email.getContent().split("\\s+");
         for (String word : words) {
         	if (word.length() >= 1 && !(word.startsWith("http")) 
-        			&& !(word.startsWith("www")) && word.substring(0, word.length() - 1).matches(".*[^a-zA-Z0-9äöüßÄÖÜ<\\->\"«»'.+:\\[\\]].*")) {
+        			&& !(word.startsWith("www")) && word.substring(0, word.length()).matches(".*[^a-zA-Z0-9äöüßÄÖÜ<\\/\\->\"«»,'.+:\\[\\]\\(\\)].*")) {
         		MAX++;
         		score++;
         	}
@@ -117,6 +117,9 @@ public class SpamModel {
             if (word.startsWith("http")) {
             	int startIndex = word.indexOf("//") + 2;
             	int endIndex = word.indexOf("/", startIndex + 1);
+            	if (endIndex < startIndex) {
+            		endIndex = word.length();
+            	}
             	String http = word.substring(startIndex, endIndex);
             	
             	String[] httpLink = http.split("\\.");
@@ -134,6 +137,9 @@ public class SpamModel {
             else if (word.startsWith("www")) {
             	int startIndex = word.indexOf(".") + 1;
             	int endIndex = word.indexOf("/", startIndex + 1);
+            	if (endIndex < startIndex) {
+            		endIndex = word.length();
+            	}
             	String www = word.substring(startIndex, endIndex);
             	
             	String[] wwwLink = www.split("\\.");
