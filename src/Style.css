@@ -1,30 +1,39 @@
 .label {
-    font: bold 16px Arial;
-}
-
-.text-field, .text-area {
-    prompt-text-fill: #808080;
-    background-color: #ddd;
-    border: 1px solid #c0c0c0;
-    border-radius: 5px;
-    font-size: 16px;
+	-fx-font-family: "Arial";
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
 }
 
 .text-field {
-    background-color: #fff;
+    -fx-prompt-text-fill: #808080;
+    -fx-background-color: white;
+    -fx-border-color: #c0c0c0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-font-size: 16px;
+}
+
+.text-area {
+    -fx-prompt-text-fill: #808080;
+    -fx-background-color: rgb(221, 223, 223);
+    -fx-border-color: #c0c0c0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-font-size: 16px;
 }
 
 .button {
-    background-color: #69c088;
-    text-fill: #fff;
-    padding: 5px 10px;
-    border-radius: 5px;
-    border: 1px solid #000;
-    font-size: 16px;
-    transition: all 0.2s ease-in-out; /* Add smooth hover effect */
+    -fx-background-color: #69c088;
+    -fx-text-fill: white;
+    -fx-padding: 5px 10px;
+    -fx-border-radius: 5px;
+    -fx-border-width: 1px;
+    -fx-border-color: #000000;
+    -fx-font-size: 16px;
 }
 
 .button:hover {
-    background-color: #808080;
-    border-color: #333;
+    -fx-background-color: #808080;
+    -fx-border-color: #333333;
 }
+
