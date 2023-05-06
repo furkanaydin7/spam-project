@@ -37,3 +37,6 @@
     -fx-border-color: #333333;
 }
 
+.progressBar {
+	-fx-accent: green;
+}

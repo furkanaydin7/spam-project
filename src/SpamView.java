@@ -3,10 +3,12 @@ import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -25,6 +27,7 @@ public class SpamView {
 	protected TextField txtSubject;
 	protected TextArea txtContent;
 	protected Button btnFile;
+	protected ProgressBar progressSpam;
 	
 	public SpamView(Stage stage, SpamModel model) {
 		this.model = model;
@@ -41,6 +44,9 @@ public class SpamView {
 		txtContent = new TextArea();
 		lblSpamScore = new Label("Spam score: ");
 		lblScore = new Label("");
+		progressSpam = new ProgressBar();
+		progressSpam.setProgress(0);
+		progressSpam.setPrefWidth(250);
 		
 		GridPane header = new GridPane();
 		header.setHgap(10);
@@ -49,9 +55,13 @@ public class SpamView {
 		header.add(lblSubject, 4, 0); header.add(txtSubject, 5, 0);
 		header.add(btnFile, 6, 0);
 		
+		GridPane score = new GridPane();
+		score.setHgap(10);
+		score.add(progressSpam, 0, 0); score.add(lblScore, 1, 0);
+		
 		VBox root = new VBox();
 		root.setSpacing(10);
-		root.getChildren().addAll(header, txtContent, lblSpamScore, lblScore);
+		root.getChildren().addAll(header, txtContent, lblSpamScore, score);
 		VBox.setVgrow(txtContent, Priority.ALWAYS);
 		VBox.setVgrow(root, Priority.ALWAYS);
 		root.setPadding(new Insets(20));

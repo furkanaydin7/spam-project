@@ -61,18 +61,23 @@ public class SpamController {
     		// Die Farbe des Score ändert sich je nach Höhe
     		double score = model.score(model.read(inputFile));
         	view.lblScore.setText(formater.format(model.score(model.read(inputFile))));
+        	view.progressSpam.setProgress(score);
         	
         	if (score <= 0.25) {
         		view.lblScore.setTextFill(Color.GREEN);
+        		view.progressSpam.setStyle("-fx-accent: green");
         	}
         	else if (score > 0.25 && score <= 0.50) {
         		view.lblScore.setTextFill(Color.ORANGE);
+        		view.progressSpam.setStyle("-fx-accent: orange");
         	}
         	else if (score > 0.50 && score <= 0.75) {
         		view.lblScore.setTextFill(Color.BROWN);
+        		view.progressSpam.setStyle("-fx-accent: brown");
         	}
         	else {
         		view.lblScore.setTextFill(Color.RED);
+        		view.progressSpam.setStyle("-fx-accent: red");
         	}
 		}
 	}
