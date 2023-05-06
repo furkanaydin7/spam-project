@@ -82,10 +82,11 @@ public class SpamModel {
 		String scoreString;
 		
 		double score = 0;
-		double MAX = 21;
+		double MAX = 24;
 		String[] blacklist = {"Sex", "Droge", "$", "Gewinnspiel", "Jetzt klicken"
-				+ "Lotterie", "Spende", "Geld", "€", "rezeptfrei", "rezptfrei", "Million",
-				"Erektion", "Euro", "Dollar", "Jackpot", "Cash", "investieren"};
+				+ "Lotterie", "Spende", "spenden", "Geld", "€", "rezeptfrei", "rezptfrei", "Million",
+				"Erektion", "Euro", "Dollar", "Jackpot", "Cash", "investieren", "Rezept", 
+				"diskret"};
 		
 		// Email-Inhalt nach Wörtern in Array suchen
 		for (String word : blacklist) {
