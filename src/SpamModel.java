@@ -76,7 +76,7 @@ public class SpamModel {
 		return email;
 	}	
 	
-	// Spamscore 
+	// Spam-Score 
 	public double score(Email email) {
 		DecimalFormat formater = new DecimalFormat("00.00%");
 		String scoreString;
