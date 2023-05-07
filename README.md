@@ -6,7 +6,7 @@
   
   Zum Ausführen:
 
-  java java --module-path path/to/javafx/library --add-modules=javafx.controls -jar Spam.jar
+  java --module-path path/to/javafx/library --add-modules=javafx.controls -jar Spam.jar
 
 ## Getting started
 
